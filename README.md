@@ -99,13 +99,13 @@ Open [http://localhost:3000](http://localhost:3000).
 Copy `.env.example` to `.env`:
 
 ```env
-DATABASE_URL="postgresql://..."          # Neon PostgreSQL connection string
-BETTER_AUTH_SECRET="..."                 # 32+ char random secret (openssl rand -base64 32)
+DATABASE_URL=postgresql://<user>:<password>@<host>/<database>
+BETTER_AUTH_SECRET=replace-with-a-long-random-secret
 BETTER_AUTH_URL="http://localhost:3000"  # App base URL
 
 # Google OAuth (optional but recommended)
 GOOGLE_CLIENT_ID="..."
-GOOGLE_CLIENT_SECRET="..."
+GOOGLE_CLIENT_SECRET=replace-with-your-google-oauth-client-secret
 
 # Email — SMTP (Gmail App Password)
 EMAIL_FROM="Verio <you@gmail.com>"
