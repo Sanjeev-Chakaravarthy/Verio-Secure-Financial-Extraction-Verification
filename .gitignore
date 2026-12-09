@@ -51,3 +51,9 @@ vite.config.ts
 old-remix-app/
 next-env.d.ts
 config.bat
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
