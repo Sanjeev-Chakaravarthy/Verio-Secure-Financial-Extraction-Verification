@@ -31,7 +31,7 @@ export const auth = betterAuth({
   baseURL,
   trustedOrigins,
   rateLimit: {
-    enabled: false,
+    enabled: true,
   },
   emailAndPassword: {
     enabled: true,
@@ -45,12 +45,15 @@ export const auth = betterAuth({
       });
     },
   },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID || "dummy-google-client-id",
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "dummy-google-client-secret",
-    },
-  },
+  socialProviders:
+    process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET
+      ? {
+          google: {
+            clientId: process.env.GOOGLE_CLIENT_ID,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+          },
+        }
+      : {},
   account: {
     accountLinking: {
       enabled: true,
