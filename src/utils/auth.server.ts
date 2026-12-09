@@ -1,4 +1,10 @@
 import { betterAuth } from "better-auth";
+
+if (process.env.NODE_ENV === "production" && (!process.env.DATABASE_URL || !process.env.BETTER_AUTH_SECRET || process.env.BETTER_AUTH_SECRET.length < 32)) {
+  throw new Error("DATABASE_URL and a BETTER_AUTH_SECRET of at least 32 characters are required in production");
+}
+
+
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import prisma from "./db.server";
 
